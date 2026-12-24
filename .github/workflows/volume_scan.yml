@@ -1,0 +1,85 @@
+name: US Volume Anomaly Scanner
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "掃描模式（auto 依美東時間自動判定）"
+        required: false
+        type: choice
+        default: "auto"
+        options:
+          - "auto"
+          - "premarket"
+          - "intraday"
+          - "close"
+      force_send:
+        description: "強制推送（忽略休市與當日去重紀錄）"
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: "乾跑模式（僅產生 JSON，不推 Discord、不改狀態檔）"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: us-volume-anomaly-bot
+  cancel-in-progress: false
+
+jobs:
+  run-volume-scanner:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Syntax check
+        run: python -m py_compile main.py src/*.py
+
+      - name: Run US Volume Anomaly Scanner
+        env:
+          US_VOL_ANOMALY_DISCORD_WEBHOOK_URL: ${{ secrets.US_VOL_ANOMALY_DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          US_VOL_ANOMALY_ERROR_WEBHOOK_URL: ${{ secrets.US_VOL_ANOMALY_ERROR_WEBHOOK_URL }}
+          DISCORD_ERROR_WEBHOOK_URL: ${{ secrets.DISCORD_ERROR_WEBHOOK_URL }}
+          INPUT_MODE: ${{ inputs.mode || 'auto' }}
+          INPUT_FORCE: ${{ inputs.force_send }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS="--mode ${INPUT_MODE}"
+          if [ "${INPUT_FORCE}" = "true" ]; then
+            ARGS="${ARGS} --force"
+          fi
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            ARGS="${ARGS} --dry-run"
+          fi
+          python main.py ${ARGS}
+
+      - name: Commit updated state and logs
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json history.json volume_log.csv 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update volume anomaly state/history [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "No state or log changes to commit."
+          fi
