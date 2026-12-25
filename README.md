@@ -79,7 +79,8 @@
 
 | Secret 名稱 | 必填 | 說明 |
 | :--- | :---: | :--- |
-| `US_VOL_ANOMALY_DISCORD_WEBHOOK_URL` | ✅ | 本 Bot 專屬 Discord 頻道 Webhook URL（程式亦相容 `DISCORD_WEBHOOK_URL`） |
+| `US_VOL_ANOMALY_DISCORD_WEBHOOK_URL` | ✅ | 本 Bot 專屬主頻道 Discord Webhook URL（程式亦相容 `DISCORD_WEBHOOK_URL`） |
+| `US_VOL_ANOMALY_DISCORD_WEBHOOK_URL_2` | 選填 | 本 Bot 第 2 條同步頻道 Discord Webhook URL（自動去重並依序推送） |
 | `US_VOL_ANOMALY_ERROR_WEBHOOK_URL` | 選填 | 執行失敗時的告警 Webhook URL（亦相容 `DISCORD_ERROR_WEBHOOK_URL`） |
 
 > 同步更新：若使用統一 Cloudflare Worker `us-market-scheduler`，請確認 `GITHUB_TOKEN`（Fine-grained PAT）已勾選 `US-Volume-Anomaly-Bot` 的 **Actions: Read and write** 權限。
