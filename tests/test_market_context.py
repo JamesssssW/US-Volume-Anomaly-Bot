@@ -112,4 +112,6 @@ def test_intraday_embed_renders_market_context_before_stocks():
     assert "頭 15 分鐘" in embeds[0]["title"]
     desc = embeds[0]["description"]
     assert desc.index("大市同時段量能比較") < desc.index("RKLB")
+    assert "[**SPY**](https://www.futunn.com/hk/stock/SPY-US)" in desc
+    assert "[**RKLB**](https://www.futunn.com/hk/stock/RKLB-US)" in desc
     assert "頭15m量 **3.9x** 昨日 / **3.4x** 5日均" in desc

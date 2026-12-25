@@ -74,6 +74,12 @@ def _join_lines_safe(lines: list[str], limit: int = MAX_DESC_LEN) -> str:
     return "\n".join(out)
 
 
+def format_futu_link(ticker: str) -> str:
+    """Format ticker as a Futu HK US-stock hyperlink (matching US-Stock-RS-Bot)."""
+    futu_symbol = str(ticker).strip().upper().replace("-", ".")
+    return f"[**{ticker}**](https://www.futunn.com/hk/stock/{futu_symbol}-US)"
+
+
 def _format_premarket_row(item: dict[str, Any]) -> str:
     tk = item["ticker"]
     pat = item.get("pattern", "")
@@ -88,7 +94,7 @@ def _format_premarket_row(item: dict[str, Any]) -> str:
     sec = item.get("sector_zh", "美股")
     reason_tag = f" `{reason}`" if reason else ""
     return (
-        f"**{tk}** `{pat}`{reason_tag}{badges}\n"
+        f"{format_futu_link(tk)} `{pat}`{reason_tag}{badges}\n"
         f"> `${pm_p:.2f}` (**{pm_chg}**) · 盤前量 **{pm_vol}** (佔10日均量 **{pm_ratio_pct:.0f}%**) · "
         f"成交額 `{pm_val}` · 市值 `{mcap}` · {sec}"
     )
@@ -114,7 +120,7 @@ def _format_market_context(market_context: dict[str, Any] | None) -> list[str]:
             vol_txt = f"RVOL **{tv_rvol:.2f}x** (10日均)"
         else:
             vol_txt = "量能暫缺"
-        lines.append(f"• **{tk}** `{chg}` · {vol_txt}")
+        lines.append(f"• {format_futu_link(tk)} `{chg}` · {vol_txt}")
     lines.append("")
     return lines
 
@@ -156,7 +162,7 @@ def _format_regular_row(item: dict[str, Any], *, is_intraday: bool) -> str:
         extra = f" · 下影線 {item['lower_wick_pct']:.0f}%"
 
     return (
-        f"**{tk}** `{pat}`{reason_tag}{badges}\n"
+        f"{format_futu_link(tk)} `{pat}`{reason_tag}{badges}\n"
         f"> `${price:.2f}` (**{chg}**) · {rvol_txt} · 成交額 `{turnover}` · 市值 `{mcap}` · {sec}{extra}"
     )
 
@@ -336,11 +342,11 @@ def build_close_embeds(
                 else:
                     verdict = "📌 盤前異動延續"
                 ft_lines.append(
-                    f"**{tk}** {verdict} · 盤前 `{_fmt_chg(pm_chg)}` → 收盤 `{_fmt_chg(reg_chg)}` · RVOL **{match['eff_rvol']:.1f}x** `{match.get('pattern', '')}`"
+                    f"{format_futu_link(tk)} {verdict} · 盤前 `{_fmt_chg(pm_chg)}` → 收盤 `{_fmt_chg(reg_chg)}` · RVOL **{match['eff_rvol']:.1f}x** `{match.get('pattern', '')}`"
                 )
             else:
                 ft_lines.append(
-                    f"**{tk}** 💤 正股量能回落（未達收盤 {cfg.min_rvol:.1f}x）· 盤前 `{_fmt_chg(pm_chg)}`"
+                    f"{format_futu_link(tk)} 💤 正股量能回落（未達收盤 {cfg.min_rvol:.1f}x）· 盤前 `{_fmt_chg(pm_chg)}`"
                 )
 
         if ft_lines:
