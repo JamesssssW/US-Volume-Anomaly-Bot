@@ -94,6 +94,31 @@ def _format_premarket_row(item: dict[str, Any]) -> str:
     )
 
 
+def _format_market_context(market_context: dict[str, Any] | None) -> list[str]:
+    if not market_context or not market_context.get("benchmarks"):
+        return []
+    slot_label = market_context.get("slot_label", "同時段")
+    regime = market_context.get("regime", "⚪ 大市量能參考")
+    lines = [f"**🌐 大市同時段量能比較（{slot_label}）** — `{regime}`"]
+    for b in market_context["benchmarks"]:
+        tk = b.get("ticker", "")
+        chg = _fmt_chg(b.get("change_pct"))
+        vs_yday = b.get("vs_yday_slot")
+        vs_5d = b.get("vs_5d_slot")
+        tv_rvol = b.get("tv_rvol")
+        if vs_yday is not None and vs_5d is not None:
+            vol_txt = f"{slot_label}量 **{vs_yday:.2f}x** 昨日 / **{vs_5d:.2f}x** 5日均"
+        elif vs_yday is not None:
+            vol_txt = f"{slot_label}量 **{vs_yday:.2f}x** 昨日"
+        elif tv_rvol is not None:
+            vol_txt = f"RVOL **{tv_rvol:.2f}x** (10日均)"
+        else:
+            vol_txt = "量能暫缺"
+        lines.append(f"• **{tk}** `{chg}` · {vol_txt}")
+    lines.append("")
+    return lines
+
+
 def _format_regular_row(item: dict[str, Any], *, is_intraday: bool) -> str:
     tk = item["ticker"]
     pat = item.get("pattern", "")
@@ -110,10 +135,19 @@ def _format_regular_row(item: dict[str, Any], *, is_intraday: bool) -> str:
     sec = item.get("sector_zh", "美股")
     reason_tag = f" `{reason}`" if reason else ""
 
+    slot_label = item.get("slot_label") or "同段"
+    vs_yday = item.get("vs_yday_slot")
+    vs_5d = item.get("vs_5d_slot")
+    slot_part = ""
+    if vs_yday is not None and vs_5d is not None:
+        slot_part = f"{slot_label}量 **{vs_yday:.1f}x** 昨日 / **{vs_5d:.1f}x** 5日均 · "
+    elif vs_yday is not None:
+        slot_part = f"{slot_label}量 **{vs_yday:.1f}x** 昨日 · "
+
     if is_intraday:
-        rvol_txt = f"校正 **RVOL {eff_rvol:.1f}x** (累計 {cum_rvol:.2f}x)"
+        rvol_txt = f"{slot_part}校正 **RVOL {eff_rvol:.1f}x** (累計 {cum_rvol:.2f}x)"
     else:
-        rvol_txt = f"**RVOL {eff_rvol:.1f}x**"
+        rvol_txt = f"{slot_part}**RVOL {eff_rvol:.1f}x**"
 
     extra = ""
     if pat == PAT_CLIMAX_TOP and item.get("upper_wick_pct"):
@@ -170,6 +204,7 @@ def build_intraday_embeds(
     alerts: list[dict[str, Any]],
     session: SessionInfo,
     cfg: ScannerConfig,
+    market_context: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     bulls = [x for x in alerts if x.get("side") == "bull"]
     bears = [x for x in alerts if x.get("side") != "bull"]
@@ -185,26 +220,37 @@ def build_intraday_embeds(
     else:
         color = COLOR_INTRADAY_MIX
 
-    lines = [
-        f"`門檻：市值 ≥ {_fmt_usd(cfg.min_market_cap_usd)} · 成交額 ≥ {_fmt_usd(cfg.min_turnover_usd)} · 校正 RVOL ≥ {cfg.min_rvol:.1f}x`",
-        f"本輪新觸發 **{new_cnt}** · 升級 **{up_cnt}** · 形態轉向 **{flip_cnt}**（開市第 {session.elapsed_minutes} 分鐘）",
-        "",
-    ]
+    lines: list[str] = []
+    lines.extend(_format_market_context(market_context))
+    lines.extend(
+        [
+            f"`門檻：市值 ≥ {_fmt_usd(cfg.min_market_cap_usd)} · 成交額 ≥ {_fmt_usd(cfg.min_turnover_usd)} · 校正 RVOL ≥ {cfg.min_rvol:.1f}x`",
+            f"本輪新觸發 **{new_cnt}** · 升級 **{up_cnt}** · 形態轉向 **{flip_cnt}**（開市第 {session.elapsed_minutes} 分鐘）",
+            "",
+        ]
+    )
 
     if bulls:
-        lines.append("**🚀 多頭與突破異動**")
+        lines.append("**🚀 個股多頭與突破異動**")
         lines.extend(_format_regular_row(x, is_intraday=True) for x in bulls)
         lines.append("")
     if bears:
-        lines.append("**💥 派發與反轉警戒**")
+        lines.append("**💥 個股派發與反轉警戒**")
         lines.extend(_format_regular_row(x, is_intraday=True) for x in bears)
+
+    if session.elapsed_minutes <= 20:
+        title_prefix = "📡 美股開市頭 15 分鐘量能雷達"
+    elif session.elapsed_minutes <= 35:
+        title_prefix = "📡 美股開市頭 30 分鐘量能雷達"
+    else:
+        title_prefix = "📡 美股盤中量能異動雷達"
 
     return [
         {
-            "title": f"📡 美股盤中量能異動雷達｜{_time_header(session)}",
+            "title": f"{title_prefix}｜{_time_header(session)}",
             "description": _join_lines_safe(lines),
             "color": color,
-            "footer": {"text": "US-Volume-Anomaly-Bot · U-Curve Projected RVOL"},
+            "footer": {"text": "US-Volume-Anomaly-Bot · Market Context + Same-Slot & U-Curve RVOL"},
         }
     ]
 
@@ -214,6 +260,7 @@ def build_close_embeds(
     session: SessionInfo,
     cfg: ScannerConfig,
     premarket_state: dict[str, Any] | None = None,
+    market_context: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     bulls = [x for x in all_candidates if x.get("side") == "bull"][: cfg.close_max_per_side]
     bears = [x for x in all_candidates if x.get("side") != "bull"][: cfg.close_max_per_side]
@@ -229,12 +276,16 @@ def build_close_embeds(
 
     embeds: list[dict[str, Any]] = []
 
-    # Card 1: Overview + Bullish Top N
-    bull_lines = [
-        f"`門檻：市值 ≥ {_fmt_usd(cfg.min_market_cap_usd)} · 成交額 ≥ {_fmt_usd(cfg.min_turnover_usd)} · RVOL ≥ {cfg.min_rvol:.1f}x`",
-        f"全日符合異動共 **{len(all_candidates)}** 隻｜" + " · ".join(stat_parts),
-        "",
-    ]
+    # Card 1: Market Context + Overview + Bullish Top N
+    bull_lines: list[str] = []
+    bull_lines.extend(_format_market_context(market_context))
+    bull_lines.extend(
+        [
+            f"`門檻：市值 ≥ {_fmt_usd(cfg.min_market_cap_usd)} · 成交額 ≥ {_fmt_usd(cfg.min_turnover_usd)} · RVOL ≥ {cfg.min_rvol:.1f}x`",
+            f"全日符合異動共 **{len(all_candidates)}** 隻｜" + " · ".join(stat_parts),
+            "",
+        ]
+    )
     if bulls:
         bull_lines.append(f"**🚀 多頭放量 Top {len(bulls)}**")
         bull_lines.extend(_format_regular_row(x, is_intraday=False) for x in bulls)

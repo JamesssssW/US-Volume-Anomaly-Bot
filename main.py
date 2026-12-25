@@ -12,6 +12,7 @@ from src.discord_client import DiscordClient
 from src.enricher import enrich_candidates
 from src.formatter import build_close_embeds, build_intraday_embeds, build_premarket_embeds
 from src.market_calendar import resolve_session
+from src.market_context import fetch_market_context
 from src.patterns import classify_pattern
 from src.scanner import scan_us_volume_anomalies
 from src.state_manager import (
@@ -49,7 +50,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--skip-enrich",
         action="store_true",
-        help="Skip yfinance 5-day contraction enrichment (faster offline/quick test)",
+        help="Skip yfinance 5-day contraction & 15m slot enrichment (faster offline/quick test)",
     )
     parser.add_argument("--verbose", action="store_true", help="Enable debug logging")
     return parser.parse_args(argv)
@@ -73,6 +74,19 @@ def run_scan(args: argparse.Namespace, cfg: ScannerConfig) -> int:
         logger.info("NYSE is closed on %s; skipping silently.", session.ny_date)
         return 0
 
+    market_context = None
+    if session.mode != "premarket":
+        market_context = fetch_market_context(
+            session.elapsed_minutes,
+            session.total_minutes,
+            mode=session.mode,
+        )
+        logger.info(
+            "Market context [%s]: %s",
+            market_context.get("slot_label"),
+            market_context.get("regime"),
+        )
+
     candidates = scan_us_volume_anomalies(
         cfg,
         mode=session.mode,
@@ -82,7 +96,13 @@ def run_scan(args: argparse.Namespace, cfg: ScannerConfig) -> int:
     )
 
     if session.mode != "premarket" and not args.skip_enrich and candidates:
-        enrich_candidates(candidates, top_n=cfg.enrich_top_n)
+        enrich_candidates(
+            candidates,
+            top_n=cfg.enrich_top_n,
+            window_minutes=market_context.get("window_minutes") if market_context else None,
+            slot_label=market_context.get("slot_label") if market_context else None,
+            spy_ratio=market_context.get("spy_ratio") if market_context else None,
+        )
 
     history_days = load_history(cfg.history_path)
     state = load_state(cfg.state_path, session.ny_date)
@@ -118,7 +138,7 @@ def run_scan(args: argparse.Namespace, cfg: ScannerConfig) -> int:
         if not alerts:
             logger.info("No new/escalated intraday volume anomalies; staying silent.")
             return 0
-        embeds = build_intraday_embeds(alerts, session, cfg)
+        embeds = build_intraday_embeds(alerts, session, cfg, market_context=market_context)
         client.send(embeds=embeds)
         if not args.dry_run:
             save_state(cfg.state_path, state)
@@ -131,6 +151,7 @@ def run_scan(args: argparse.Namespace, cfg: ScannerConfig) -> int:
         session,
         cfg,
         premarket_state=state.get("premarket_alerts") or None,
+        market_context=market_context,
     )
     # Send embeds individually if >2 to stay well under Discord 6000-char total embed cap
     for embed in embeds:
