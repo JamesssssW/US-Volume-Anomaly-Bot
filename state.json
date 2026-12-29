@@ -52,11 +52,11 @@
       "alert_count": 1
     },
     "CRML": {
-      "tier": 1,
-      "max_rvol": 3.86,
+      "tier": 2,
+      "max_rvol": 4.21,
       "last_pattern": "🚀 放量突破",
-      "last_ts": "2026-12-29T15:01:17Z",
-      "alert_count": 1
+      "last_ts": "2026-12-29T15:16:11Z",
+      "alert_count": 2
     },
     "IONQ": {
       "tier": 2,
@@ -84,6 +84,20 @@
       "max_rvol": 2.67,
       "last_pattern": "📊 單邊放量急升",
       "last_ts": "2026-12-29T15:01:17Z",
+      "alert_count": 1
+    },
+    "MANU": {
+      "tier": 1,
+      "max_rvol": 3.16,
+      "last_pattern": "🔥 縮量轉放量啟動",
+      "last_ts": "2026-12-29T15:16:11Z",
+      "alert_count": 1
+    },
+    "NLST": {
+      "tier": 1,
+      "max_rvol": 2.99,
+      "last_pattern": "📊 單邊放量急升",
+      "last_ts": "2026-12-29T15:16:11Z",
       "alert_count": 1
     }
   },
