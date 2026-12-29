@@ -50,6 +50,41 @@
       "last_pattern": "📊 高量換手異動",
       "last_ts": "2026-12-29T14:46:13Z",
       "alert_count": 1
+    },
+    "CRML": {
+      "tier": 1,
+      "max_rvol": 3.86,
+      "last_pattern": "🚀 放量突破",
+      "last_ts": "2026-12-29T15:01:17Z",
+      "alert_count": 1
+    },
+    "IONQ": {
+      "tier": 2,
+      "max_rvol": 4.13,
+      "last_pattern": "🚀 放量突破",
+      "last_ts": "2026-12-29T15:01:17Z",
+      "alert_count": 1
+    },
+    "HLIT": {
+      "tier": 2,
+      "max_rvol": 4.37,
+      "last_pattern": "📊 單邊放量急升",
+      "last_ts": "2026-12-29T15:01:17Z",
+      "alert_count": 1
+    },
+    "USAR": {
+      "tier": 1,
+      "max_rvol": 2.5,
+      "last_pattern": "📊 單邊放量急升",
+      "last_ts": "2026-12-29T15:01:17Z",
+      "alert_count": 1
+    },
+    "AVAH": {
+      "tier": 1,
+      "max_rvol": 2.67,
+      "last_pattern": "📊 單邊放量急升",
+      "last_ts": "2026-12-29T15:01:17Z",
+      "alert_count": 1
     }
   },
   "close_sent": false
