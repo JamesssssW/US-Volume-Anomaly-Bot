@@ -54,9 +54,9 @@
     "CRML": {
       "tier": 2,
       "max_rvol": 4.21,
-      "last_pattern": "⚡ 天量見頂／長上影",
-      "last_ts": "2026-12-29T16:46:16Z",
-      "alert_count": 3
+      "last_pattern": "📊 單邊放量急升",
+      "last_ts": "2026-12-29T17:16:14Z",
+      "alert_count": 4
     },
     "IONQ": {
       "tier": 2,
@@ -101,11 +101,11 @@
       "alert_count": 1
     },
     "ABUS": {
-      "tier": 2,
-      "max_rvol": 4.47,
+      "tier": 3,
+      "max_rvol": 6.12,
       "last_pattern": "💥 爆量陰跌／派發",
-      "last_ts": "2026-12-29T15:46:22Z",
-      "alert_count": 1
+      "last_ts": "2026-12-29T17:16:14Z",
+      "alert_count": 2
     }
   },
   "close_sent": false
