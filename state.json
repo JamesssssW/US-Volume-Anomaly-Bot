@@ -1,6 +1,56 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "premarket_alerts": {},
-  "intraday_alerts": {},
-  "close_sent": true
+  "intraday_alerts": {
+    "CEPF": {
+      "tier": 4,
+      "max_rvol": 38.13,
+      "last_pattern": "📊 高量換手異動",
+      "last_ts": "2026-12-29T14:46:13Z",
+      "alert_count": 1
+    },
+    "DPC": {
+      "tier": 4,
+      "max_rvol": 10.15,
+      "last_pattern": "⚡ 天量見頂／長上影",
+      "last_ts": "2026-12-29T14:46:13Z",
+      "alert_count": 1
+    },
+    "CVX": {
+      "tier": 3,
+      "max_rvol": 7.04,
+      "last_pattern": "📊 單邊放量急升",
+      "last_ts": "2026-12-29T14:46:13Z",
+      "alert_count": 1
+    },
+    "ITT": {
+      "tier": 3,
+      "max_rvol": 6.87,
+      "last_pattern": "⚡ 天量見頂／長上影",
+      "last_ts": "2026-12-29T14:46:13Z",
+      "alert_count": 1
+    },
+    "C": {
+      "tier": 2,
+      "max_rvol": 5.82,
+      "last_pattern": "📊 高量換手異動",
+      "last_ts": "2026-12-29T14:46:13Z",
+      "alert_count": 1
+    },
+    "TRLV": {
+      "tier": 2,
+      "max_rvol": 5.11,
+      "last_pattern": "📊 高量換手異動",
+      "last_ts": "2026-12-29T14:46:13Z",
+      "alert_count": 1
+    },
+    "MS": {
+      "tier": 2,
+      "max_rvol": 5.08,
+      "last_pattern": "📊 高量換手異動",
+      "last_ts": "2026-12-29T14:46:13Z",
+      "alert_count": 1
+    }
+  },
+  "close_sent": false
 }
