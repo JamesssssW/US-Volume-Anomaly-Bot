@@ -99,6 +99,13 @@
       "last_pattern": "📊 單邊放量急升",
       "last_ts": "2026-12-29T15:16:11Z",
       "alert_count": 1
+    },
+    "ABUS": {
+      "tier": 2,
+      "max_rvol": 4.47,
+      "last_pattern": "💥 爆量陰跌／派發",
+      "last_ts": "2026-12-29T15:46:22Z",
+      "alert_count": 1
     }
   },
   "close_sent": false
