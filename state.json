@@ -144,6 +144,13 @@
       "last_pattern": "📊 單邊放量急升",
       "last_ts": "2026-12-30T15:46:17Z",
       "alert_count": 1
+    },
+    "AVRX": {
+      "tier": 2,
+      "max_rvol": 4.4,
+      "last_pattern": "📊 單邊放量下挫",
+      "last_ts": "2026-12-30T16:46:15Z",
+      "alert_count": 1
     }
   },
   "close_sent": false
