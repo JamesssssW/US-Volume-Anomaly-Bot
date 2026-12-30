@@ -137,6 +137,13 @@
       "last_pattern": "🚀 放量突破",
       "last_ts": "2026-12-30T15:16:24Z",
       "alert_count": 1
+    },
+    "UA": {
+      "tier": 1,
+      "max_rvol": 3.46,
+      "last_pattern": "📊 單邊放量急升",
+      "last_ts": "2026-12-30T15:46:17Z",
+      "alert_count": 1
     }
   },
   "close_sent": false
