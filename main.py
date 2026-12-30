@@ -139,7 +139,15 @@ def run_scan(args: argparse.Namespace, cfg: ScannerConfig) -> int:
             logger.info("No new/escalated intraday volume anomalies; staying silent.")
             return 0
         embeds = build_intraday_embeds(alerts, session, cfg, market_context=market_context)
-        client.send(embeds=embeds)
+        total_chars = sum(
+            len(e.get("title", "")) + len(e.get("description", "")) + len(e.get("footer", {}).get("text", ""))
+            for e in embeds
+        )
+        if len(embeds) > 1 and total_chars > 5500:
+            for embed in embeds:
+                client.send(embeds=[embed])
+        else:
+            client.send(embeds=embeds)
         if not args.dry_run:
             save_state(cfg.state_path, state)
         logger.info("Sent %d intraday radar alerts.", len(alerts))

@@ -17,7 +17,6 @@ from src.patterns import (
 
 COLOR_PREMARKET = 0x3B82F6  # Blue
 COLOR_INTRADAY_BULL = 0x10B981  # Emerald
-COLOR_INTRADAY_MIX = 0xF59E0B  # Amber
 COLOR_INTRADAY_BEAR = 0xEF4444  # Red
 COLOR_CLOSE_BULL = 0x10B981
 COLOR_CLOSE_BEAR = 0xEF4444
@@ -219,16 +218,16 @@ def build_intraday_embeds(
     up_cnt = sum(1 for x in alerts if "升級" in str(x.get("alert_reason", "")) or "持續" in str(x.get("alert_reason", "")))
     flip_cnt = sum(1 for x in alerts if "轉向" in str(x.get("alert_reason", "")))
 
-    if bulls and not bears:
-        color = COLOR_INTRADAY_BULL
-    elif bears and not bulls:
-        color = COLOR_INTRADAY_BEAR
+    if session.elapsed_minutes <= 20:
+        title_base = "美股開市頭 15 分鐘量能雷達"
+    elif session.elapsed_minutes <= 35:
+        title_base = "美股開市頭 30 分鐘量能雷達"
     else:
-        color = COLOR_INTRADAY_MIX
+        title_base = "美股盤中量能異動雷達"
 
-    lines: list[str] = []
-    lines.extend(_format_market_context(market_context))
-    lines.extend(
+    header_lines: list[str] = []
+    header_lines.extend(_format_market_context(market_context))
+    header_lines.extend(
         [
             f"`門檻：市值 ≥ {_fmt_usd(cfg.min_market_cap_usd)} · 成交額 ≥ {_fmt_usd(cfg.min_turnover_usd)} · 校正 RVOL ≥ {cfg.min_rvol:.1f}x`",
             f"本輪新觸發 **{new_cnt}** · 升級 **{up_cnt}** · 形態轉向 **{flip_cnt}**（開市第 {session.elapsed_minutes} 分鐘）",
@@ -236,29 +235,34 @@ def build_intraday_embeds(
         ]
     )
 
+    footer_text = "US-Volume-Anomaly-Bot · Market Context + Same-Slot & U-Curve RVOL"
+    embeds: list[dict[str, Any]] = []
+
     if bulls:
-        lines.append("**🚀 個股多頭與突破異動**")
-        lines.extend(_format_regular_row(x, is_intraday=True) for x in bulls)
-        lines.append("")
+        bull_lines = [*header_lines, "**🚀 個股多頭與突破異動**"]
+        bull_lines.extend(_format_regular_row(x, is_intraday=True) for x in bulls)
+        embeds.append(
+            {
+                "title": f"📡 {title_base}（多頭異動）｜{_time_header(session)}",
+                "description": _join_lines_safe(bull_lines),
+                "color": COLOR_INTRADAY_BULL,
+                "footer": {"text": footer_text},
+            }
+        )
+
     if bears:
-        lines.append("**💥 個股派發與反轉警戒**")
-        lines.extend(_format_regular_row(x, is_intraday=True) for x in bears)
+        bear_lines = ([] if bulls else list(header_lines)) + ["**💥 個股派發與反轉警戒**"]
+        bear_lines.extend(_format_regular_row(x, is_intraday=True) for x in bears)
+        embeds.append(
+            {
+                "title": f"⚠️ {title_base}（派發反轉警戒）｜{_time_header(session)}",
+                "description": _join_lines_safe(bear_lines),
+                "color": COLOR_INTRADAY_BEAR,
+                "footer": {"text": footer_text},
+            }
+        )
 
-    if session.elapsed_minutes <= 20:
-        title_prefix = "📡 美股開市頭 15 分鐘量能雷達"
-    elif session.elapsed_minutes <= 35:
-        title_prefix = "📡 美股開市頭 30 分鐘量能雷達"
-    else:
-        title_prefix = "📡 美股盤中量能異動雷達"
-
-    return [
-        {
-            "title": f"{title_prefix}｜{_time_header(session)}",
-            "description": _join_lines_safe(lines),
-            "color": color,
-            "footer": {"text": "US-Volume-Anomaly-Bot · Market Context + Same-Slot & U-Curve RVOL"},
-        }
-    ]
+    return embeds
 
 
 def build_close_embeds(
