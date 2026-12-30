@@ -102,6 +102,27 @@
       "last_pattern": "🔥 縮量轉放量啟動",
       "last_ts": "2026-12-30T14:46:17Z",
       "alert_count": 1
+    },
+    "CRML": {
+      "tier": 1,
+      "max_rvol": 3.17,
+      "last_pattern": "💥 爆量陰跌／派發",
+      "last_ts": "2026-12-30T15:01:36Z",
+      "alert_count": 1
+    },
+    "OKTA": {
+      "tier": 1,
+      "max_rvol": 2.53,
+      "last_pattern": "🔥 縮量轉放量啟動",
+      "last_ts": "2026-12-30T15:01:36Z",
+      "alert_count": 1
+    },
+    "FRMI": {
+      "tier": 1,
+      "max_rvol": 2.94,
+      "last_pattern": "💥 爆量陰跌／派發",
+      "last_ts": "2026-12-30T15:01:36Z",
+      "alert_count": 1
     }
   },
   "close_sent": false
