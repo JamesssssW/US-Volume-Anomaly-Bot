@@ -8,6 +8,14 @@
       "pattern": "👀 盤前異常搶籌／放量",
       "alert_count": 1,
       "last_ts": "2026-12-30T13:46:22Z"
+    },
+    "CRML": {
+      "pm_vol": 4863225,
+      "pm_chg": 6.22,
+      "pm_close": 4.44,
+      "pattern": "🌅 盤前爆量跳空高開",
+      "alert_count": 1,
+      "last_ts": "2026-12-30T14:16:13Z"
     }
   },
   "intraday_alerts": {},
