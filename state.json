@@ -18,6 +18,91 @@
       "last_ts": "2026-12-30T14:16:13Z"
     }
   },
-  "intraday_alerts": {},
+  "intraday_alerts": {
+    "BORR": {
+      "tier": 4,
+      "max_rvol": 19.18,
+      "last_pattern": "📊 高量換手異動",
+      "last_ts": "2026-12-30T14:46:17Z",
+      "alert_count": 1
+    },
+    "NATL": {
+      "tier": 4,
+      "max_rvol": 11.09,
+      "last_pattern": "📊 高量換手異動",
+      "last_ts": "2026-12-30T14:46:17Z",
+      "alert_count": 1
+    },
+    "DPC": {
+      "tier": 4,
+      "max_rvol": 10.84,
+      "last_pattern": "📊 高量換手異動",
+      "last_ts": "2026-12-30T14:46:17Z",
+      "alert_count": 1
+    },
+    "FSK": {
+      "tier": 3,
+      "max_rvol": 8.47,
+      "last_pattern": "🧲 天量承接／探底回升",
+      "last_ts": "2026-12-30T14:46:17Z",
+      "alert_count": 1
+    },
+    "ITT": {
+      "tier": 3,
+      "max_rvol": 6.83,
+      "last_pattern": "⚡ 天量見頂／長上影",
+      "last_ts": "2026-12-30T14:46:17Z",
+      "alert_count": 1
+    },
+    "AON": {
+      "tier": 2,
+      "max_rvol": 5.36,
+      "last_pattern": "🧲 天量承接／探底回升",
+      "last_ts": "2026-12-30T14:46:17Z",
+      "alert_count": 1
+    },
+    "WFC": {
+      "tier": 2,
+      "max_rvol": 5.27,
+      "last_pattern": "📊 高量換手異動",
+      "last_ts": "2026-12-30T14:46:17Z",
+      "alert_count": 1
+    },
+    "AJG": {
+      "tier": 2,
+      "max_rvol": 4.69,
+      "last_pattern": "⚡ 天量見頂／長上影",
+      "last_ts": "2026-12-30T14:46:17Z",
+      "alert_count": 1
+    },
+    "AMP": {
+      "tier": 2,
+      "max_rvol": 4.42,
+      "last_pattern": "📊 高量換手異動",
+      "last_ts": "2026-12-30T14:46:17Z",
+      "alert_count": 1
+    },
+    "SUNB": {
+      "tier": 2,
+      "max_rvol": 4.39,
+      "last_pattern": "📊 高量換手異動",
+      "last_ts": "2026-12-30T14:46:17Z",
+      "alert_count": 1
+    },
+    "AU": {
+      "tier": 2,
+      "max_rvol": 4.24,
+      "last_pattern": "📊 單邊放量下挫",
+      "last_ts": "2026-12-30T14:46:17Z",
+      "alert_count": 1
+    },
+    "SHAZ": {
+      "tier": 1,
+      "max_rvol": 3.02,
+      "last_pattern": "🔥 縮量轉放量啟動",
+      "last_ts": "2026-12-30T14:46:17Z",
+      "alert_count": 1
+    }
+  },
   "close_sent": false
 }
