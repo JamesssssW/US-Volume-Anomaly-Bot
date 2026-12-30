@@ -151,6 +151,13 @@
       "last_pattern": "📊 單邊放量下挫",
       "last_ts": "2026-12-30T16:46:15Z",
       "alert_count": 1
+    },
+    "AVPT": {
+      "tier": 1,
+      "max_rvol": 2.5,
+      "last_pattern": "🚀 放量突破",
+      "last_ts": "2026-12-30T17:46:17Z",
+      "alert_count": 1
     }
   },
   "close_sent": false
