@@ -26,11 +26,11 @@
       "alert_count": 1
     },
     "TGB": {
-      "tier": 2,
-      "max_rvol": 4.05,
+      "tier": 4,
+      "max_rvol": 10.83,
       "last_pattern": "🚀 放量突破",
-      "last_ts": "2026-12-31T14:46:11Z",
-      "alert_count": 1
+      "last_ts": "2026-12-31T15:01:14Z",
+      "alert_count": 2
     },
     "EVR": {
       "tier": 3,
@@ -51,6 +51,41 @@
       "max_rvol": 5.84,
       "last_pattern": "⚡ 天量見頂／長上影",
       "last_ts": "2026-12-31T14:46:11Z",
+      "alert_count": 1
+    },
+    "FCX": {
+      "tier": 3,
+      "max_rvol": 6.12,
+      "last_pattern": "🔥 縮量轉放量啟動",
+      "last_ts": "2026-12-31T15:01:14Z",
+      "alert_count": 1
+    },
+    "HBM": {
+      "tier": 1,
+      "max_rvol": 3.09,
+      "last_pattern": "🔥 縮量轉放量啟動",
+      "last_ts": "2026-12-31T15:01:14Z",
+      "alert_count": 1
+    },
+    "SCCO": {
+      "tier": 1,
+      "max_rvol": 2.98,
+      "last_pattern": "🔥 縮量轉放量啟動",
+      "last_ts": "2026-12-31T15:01:14Z",
+      "alert_count": 1
+    },
+    "ERO": {
+      "tier": 1,
+      "max_rvol": 2.61,
+      "last_pattern": "🔥 縮量轉放量啟動",
+      "last_ts": "2026-12-31T15:01:14Z",
+      "alert_count": 1
+    },
+    "RBRK": {
+      "tier": 1,
+      "max_rvol": 2.64,
+      "last_pattern": "🔥 縮量轉放量啟動",
+      "last_ts": "2026-12-31T15:01:14Z",
       "alert_count": 1
     }
   },
