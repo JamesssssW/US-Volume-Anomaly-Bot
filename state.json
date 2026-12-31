@@ -94,6 +94,13 @@
       "last_pattern": "🚀 放量突破",
       "last_ts": "2026-12-31T15:46:20Z",
       "alert_count": 1
+    },
+    "KNSA": {
+      "tier": 1,
+      "max_rvol": 2.86,
+      "last_pattern": "💥 爆量陰跌／派發",
+      "last_ts": "2026-12-31T17:46:08Z",
+      "alert_count": 1
     }
   },
   "close_sent": false
