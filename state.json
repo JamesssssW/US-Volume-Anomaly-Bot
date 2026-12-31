@@ -10,6 +10,49 @@
       "last_ts": "2026-12-31T14:16:15Z"
     }
   },
-  "intraday_alerts": {},
+  "intraday_alerts": {
+    "EFC": {
+      "tier": 3,
+      "max_rvol": 9.15,
+      "last_pattern": "📊 高量換手異動",
+      "last_ts": "2026-12-31T14:46:11Z",
+      "alert_count": 1
+    },
+    "ATMU": {
+      "tier": 3,
+      "max_rvol": 8.0,
+      "last_pattern": "💥 爆量陰跌／派發",
+      "last_ts": "2026-12-31T14:46:11Z",
+      "alert_count": 1
+    },
+    "TGB": {
+      "tier": 2,
+      "max_rvol": 4.05,
+      "last_pattern": "🚀 放量突破",
+      "last_ts": "2026-12-31T14:46:11Z",
+      "alert_count": 1
+    },
+    "EVR": {
+      "tier": 3,
+      "max_rvol": 6.75,
+      "last_pattern": "🧲 天量承接／探底回升",
+      "last_ts": "2026-12-31T14:46:11Z",
+      "alert_count": 1
+    },
+    "EPD": {
+      "tier": 3,
+      "max_rvol": 6.66,
+      "last_pattern": "⚡ 天量見頂／長上影",
+      "last_ts": "2026-12-31T14:46:11Z",
+      "alert_count": 1
+    },
+    "CCC": {
+      "tier": 2,
+      "max_rvol": 5.84,
+      "last_pattern": "⚡ 天量見頂／長上影",
+      "last_ts": "2026-12-31T14:46:11Z",
+      "alert_count": 1
+    }
+  },
   "close_sent": false
 }
