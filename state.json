@@ -56,9 +56,9 @@
     "FCX": {
       "tier": 3,
       "max_rvol": 6.12,
-      "last_pattern": "⚡ 天量見頂／長上影",
-      "last_ts": "2026-12-31T15:16:12Z",
-      "alert_count": 2
+      "last_pattern": "🚀 放量突破",
+      "last_ts": "2026-12-31T15:46:20Z",
+      "alert_count": 3
     },
     "HBM": {
       "tier": 1,
@@ -86,6 +86,13 @@
       "max_rvol": 2.64,
       "last_pattern": "🔥 縮量轉放量啟動",
       "last_ts": "2026-12-31T15:01:14Z",
+      "alert_count": 1
+    },
+    "IE": {
+      "tier": 1,
+      "max_rvol": 2.97,
+      "last_pattern": "🚀 放量突破",
+      "last_ts": "2026-12-31T15:46:20Z",
       "alert_count": 1
     }
   },
